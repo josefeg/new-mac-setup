@@ -9,23 +9,6 @@
         name: set_macos_settings
 
     - include_role:
-        name: install_homebrew
-
-    - name: Install homebrew packages
-      community.general.homebrew:
-        name: "{{ item }}"
-      with_items: "{{ homebrew_formulae }}"
-
-    - name: Install homebrew casks
-      community.general.homebrew_cask:
-        name: "{{ item }}"
-      with_items: "{{ homebrew_casks }}"
-
-    - name: Install apps from App Store
-      ansible.builtin.shell: mas install {{ item }}
-      with_items: "{{ app_store_apps }}"
-
-    - include_role:
         name: download_and_install_font
       vars:
         font_url: "{{ item }}"
@@ -34,11 +17,6 @@
     - include_role:
         name: install_ohmyzsh
 
-    # - name: Install Vundle for vim
-    #  ansible.builtin.git:
-    #    repo: https://github.com/VundleVim/Vundle.vim.git
-    #    dest: "/Users/{{ lookup('env', 'USER') }}/.vim/bundle/Vundle.vim"
-
     - name: Ensure vim-plug is installed for Neovim
       ansible.builtin.get_url:
         url: https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
@@ -46,10 +24,6 @@
         mode: '0644'
         owner: "{{ lookup('env', 'USER') }}"
         group: "{{ lookup('env', 'USER') }}"
-
-    - name: Add Visual Studio Code extensions
-      ansible.builtin.shell: "{{ homebrew_bin_path }}/code --install-extension {{ item }}"
-      with_items: "{{ vscode_extensions }}"
 
     - name: Create Visual Studio Code configuration
       ansible.builtin.template:
