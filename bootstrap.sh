@@ -28,6 +28,14 @@ ansible-playbook -i "localhost," -c local "$TEMP_DIR/new-mac-setup/ansible_playb
 export HOMEBREW_BIN_PATH=/opt/homebrew/bin
 export PATH=$PATH:$HOMEBREW_BIN_PATH
 
+# Install oh-my-zsh before chezmoi: chezmoi puts the zsh plugins under
+# ~/.oh-my-zsh/custom, and the installer refuses to run once that folder exists.
+# --unattended skips changing the login shell and starting zsh; KEEP_ZSHRC keeps
+# any existing .zshrc (chezmoi writes the real one below).
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+fi
+
 BW_SESSION=$(bw login --raw)
 export BW_SESSION
 
