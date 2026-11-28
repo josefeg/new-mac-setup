@@ -9,12 +9,6 @@
         name: set_macos_settings
 
     - include_role:
-        name: download_and_install_font
-      vars:
-        font_url: "{{ item }}"
-      loop: "{{ fonts }}"
-
-    - include_role:
         name: install_ohmyzsh
 
     - name: Ensure vim-plug is installed for Neovim
