@@ -1,11 +1,5 @@
 ---
 - hosts: localhost
 
-  vars_files:
-    - variables.yaml
-
   tasks: []
-
-    # - include_role:
-    #    name: customize_dock
 ...
