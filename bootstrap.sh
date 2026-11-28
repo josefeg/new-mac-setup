@@ -6,6 +6,7 @@ set -euo pipefail
 IFS=$'\n\t'
 
 REPO_URL="https://github.com/josefeg/new-mac-setup.git"
+SETUP_BRANCH="${SETUP_BRANCH:-master}" # set to test another branch
 DOTFILES_URL="https://github.com/josefeg/dotfiles.git"
 
 TEMP_DIR=$(mktemp -d)
@@ -27,7 +28,7 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-git clone --depth 1 "$REPO_URL" "$TEMP_DIR/new-mac-setup"
+git clone --depth 1 --branch "$SETUP_BRANCH" "$REPO_URL" "$TEMP_DIR/new-mac-setup"
 SETUP_DIR="$TEMP_DIR/new-mac-setup"
 
 # mas can't sign in to the App Store, so the Brewfile's mas apps need you signed in first.
