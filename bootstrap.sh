@@ -18,8 +18,9 @@ cleanup() {
 trap cleanup EXIT
 
 # Ask for the password once and keep sudo alive while the script runs:
-# the Homebrew installer and some casks need it.
-sudo -v
+# the Homebrew installer and some casks need it. Skip the prompt if sudo
+# already works without a password.
+sudo -n true 2>/dev/null || sudo -v
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 # Homebrew. Its installer also installs the Xcode Command Line Tools (and git).

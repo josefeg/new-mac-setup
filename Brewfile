@@ -1,5 +1,3 @@
-tap "schappim/ocr"
-
 brew "bat"
 brew "bitwarden-cli"
 brew "btop"
@@ -14,7 +12,6 @@ brew "neovim"
 brew "nvm"
 brew "pipenv"
 brew "pyenv"
-brew "schappim/ocr/ocr"
 brew "starship"
 brew "zoxide"
 

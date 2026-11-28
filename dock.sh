@@ -36,7 +36,8 @@ find_app() {
   local dir
   for dir in "${SEARCH_DIRS[@]}"; do
     if [ -d "$dir/$1.app" ]; then
-      echo "$dir/$1.app"
+      # Resolve symlinks (e.g. /Applications/Safari.app): the Dock drops entries that point at one.
+      realpath "$dir/$1.app"
       return 0
     fi
   done
